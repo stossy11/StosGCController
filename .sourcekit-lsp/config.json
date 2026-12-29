@@ -1,0 +1,9 @@
+{
+  "swiftPM": {
+    "swiftCompilerFlags": [
+      "-sdk", "/home/stossy11/.swiftpm/swift-sdks/darwin.artifactbundle/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk",
+      "-target", "arm64-apple-ios27.3",
+      "-resource-dir", "/home/stossy11/.swiftpm/swift-sdks/darwin.artifactbundle/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift"
+    ]
+  }
+}
