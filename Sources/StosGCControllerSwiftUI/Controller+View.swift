@@ -8,13 +8,24 @@ public typealias ControllerChangeCallback = ([StosGController]) -> Void
 public typealias AllActionCallback = ([(StosGController, ButtonAndStickCallbackWrapper)]) -> Void
 
 public class ButtonAndStickCallbackWrapper {
-    public var buttonCallback: ButtonCallback?
-    public var stickCallback: StickCallback?
+    public var buttonCallback: ButtonCallback? {
+        didSet {
+            callback(buttonCallback, stickCallback)
+        }
+    }
+    
+    public var stickCallback: StickCallback? {
+        didSet {
+            callback(buttonCallback, stickCallback)
+        }
+    }
+
+    private var callback: (ButtonCallback?, StickCallback?) -> Void = { _,_ in }
 
     init() {}
 
-    internal func didChange(callback: (ButtonCallback?, StickCallback?) -> Void) {
-        callback(buttonCallback, stickCallback)
+    internal func didChange(callback: @escaping (ButtonCallback?, StickCallback?) -> Void) {
+        self.callback = callback
     }
 }
 
