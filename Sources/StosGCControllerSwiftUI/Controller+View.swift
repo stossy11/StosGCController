@@ -54,7 +54,7 @@ public extension View {
     }
 
     @ViewBuilder
-    func onGXAllAction(_ controllers: @escaping AllActionCallback) -> some View {
+    func onGCAllAction(_ controllers: @escaping AllActionCallback) -> some View {
         modifier(StosControllerAllViewModifier(callback: controllers))
     }
 }
